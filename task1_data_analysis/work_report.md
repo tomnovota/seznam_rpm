@@ -98,3 +98,15 @@ How AI was used in each step is logged separately in [../AI_sessions.md](../AI_s
 - **Order:** the measurement gap is presented as the last finding but the first recommendation, so it lands after the manager has seen what the data *can* show.
 
 **Next:** figures notebook (`04_figures`), then the Marp slides.
+
+## 2026-12-18 – Step 6: Charts and deck (`04_figures.ipynb`, `presentation/slides.md`)
+
+- `04_figures` recomputes every number in the deck from the raw data, using the same logic as the cited cells in 02 and 03. Each chart carries its source cell and, where relevant, its to_verify item.
+- **Correction to the storyline:** "~30% of business search is not business" is true only if named institutions count as business (29.4%). Counting businesses alone it is **37.5%** `04 [F2]`. The deck shows both.
+- **Zoom detail for chain searches** `04 [F3]`: `none` share is 0–4% up to zoom 12, then 17–20% at zoom 13–18 (10% at zoom ≥19, n=152).
+- **Size of each recommendation** `04 [F6]` (rows in this dataset):
+  - empty-area fallback: ≥3,171 (2.0% of B; lower bound)
+  - protect business names from correction: 10,677 `forcesearched` rows in B (6.9%), 6,933 of them in `catloc`
+  - query understanding: ~26,800 business-intent rows in `none`/`text` (~22% of business intent; AI-labelled estimate)
+- **Deck:** 11 Marp slides: summary, data and caveats, 5 findings with a "so what" each, the ordered focus list, and appendices on method and AI use. The deck was rendered to images and its layout checked. Exported to `slides.pdf` and `slides.html`.
+- **Status:** Task 1 is finished in English. The Czech translation comes in the final session.

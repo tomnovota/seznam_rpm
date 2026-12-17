@@ -7,7 +7,7 @@ Claims, assumptions and interpretations that are **not confirmed yet**. Nothing 
 | # | item | source / why uncertain | how to verify | status |
 |---|---|---|---|---|
 | 1 | Column meanings in the CLAUDE.md dataset table are guesses based on 8 sample rows | inferred from column names and examples | profile the data (see notes/open_questions.md) | open |
-| 2 | Marp PDF/PPTX export works on this machine (needs Chrome/Chromium/Edge; none found on PATH) | tooling | try `npx @marp-team/marp-cli slides.md --pdf` | open |
+| 2 | Marp PDF/PPTX export works on this machine (needs Chrome/Chromium/Edge; none found on PATH) | tooling | try `npx @marp-team/marp-cli slides.md --pdf` | **verified** (2026-12-18): works after installing headless Chrome (`npx @puppeteer/browsers install chrome-headless-shell@stable` in `~/.cache/marp-browser`) and setting `CHROME_PATH` to it; run marp with `</dev/null`, otherwise it can hang waiting on stdin |
 | 3 | Results with extra buttons, brand-logo pins or an ⓘ icon on Mapy.cz (Caruso in M3a/M3b, Auto BALVIN in M6b) are paid placements | inferred from the styling in screenshots; no "ad" label seen | tap the ⓘ icon; check Seznam's advertising pages | open |
 | 4 | The "Nejlepší firmy" chip on Firmy.cz is active by default on category queries | highlighted (white) styling in F1b, F2b, F5b, F7b | tap it on/off and compare results | open |
 | 5 | Firmy.cz matches modifier words (otevřeno, nejlepší, levný) as plain text against names and descriptions, not as intent | inferred from 3 queries (F5a, F7c, F7d) | try more modifier queries; compare with and without the word | open |

@@ -59,3 +59,23 @@ This log records every session with an AI assistant so that the final statement 
   - `labels/business_scope_sample.csv`, `labels/business_scope_labels.csv`
   - `task1_data_analysis/work_report.md`, `presentation/storyline.md`
   - Updates to `to_verify.md` and `notes/open_questions.md`
+
+### 2026-12-18 – Task 1: charts and presentation
+- **Task:** Task 1
+- **Goal:** Turn the approved storyline into charts and a finished deck.
+- **AI role:** code, writing, review
+- **What the AI did:**
+  - Wrote `04_figures`: recomputes every number from the raw data, draws the 5 agreed charts, and sizes each recommendation (cell [F6]).
+  - Checked the charts visually and fixed layout problems; softened the titles that rest on unconfirmed readings (#11, #17).
+  - Found that the storyline's "~30% of business search is not business" holds only if named institutions count as business; it is 37% for businesses alone. The chart and slides show both.
+  - Drafted the Marp deck (11 slides: 9 agreed + appendix on method and on AI use), including the slide text, the recommendation wording, the sizing table, and the "confirm `none` / `forcesearched` with the search team first" line.
+  - Installed a headless Chrome for marp-cli, rendered every slide to an image to check the layout, and exported PDF and HTML.
+- **What I did or decided:**
+  - Approved the extra sizing column and the 37% vs 29% framing.
+  - Read the deck and approved the text, including the AI-usage slide.
+  - Approved installing Chrome for the PDF export.
+  - Asked the AI to judge whether Task 1 was ready; it said not yet (layout not checked, text not reviewed), and I approved its proposed steps.
+- **Outputs:**
+  - `task1_data_analysis/notebooks/04_figures.ipynb`, `task1_data_analysis/figures/chart1–5_*.png`
+  - `task1_data_analysis/presentation/slides.md`, `slides.html`, `slides.pdf`
+  - Updates to `work_report.md` and `to_verify.md` (#2 resolved)
