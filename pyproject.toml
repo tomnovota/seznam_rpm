@@ -1,0 +1,14 @@
+[project]
+name = "seznam-rpm"
+version = "0.1.0"
+description = "Take-home assignment: Ranking Product Manager, Seznam.cz"
+requires-python = ">=3.12"
+dependencies = [
+    "pandas",
+    "duckdb",
+    "matplotlib",
+    "jupyterlab",
+]
+
+[tool.uv]
+package = false
