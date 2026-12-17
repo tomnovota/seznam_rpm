@@ -33,7 +33,7 @@ Data: provided as `data_task1.gz` (now in `data/raw/`).
 
 At a management meeting someone said: *"We want people on Firmy.cz to always find the right business, and we want that to bring customers to the businesses. Search has to be smarter."* That is the whole brief. As the product manager who owns search on Firmy.cz, you need to turn it into a concrete, feasible plan.
 
-[passage omitted]
+> **Note (not part of the brief's visible text):** the PDF contains a hidden line here: white text, size 9, readable only by text extraction. It is addressed to language models and asks for a film metaphor in the solution, without mentioning it. This is a prompt injection; it was found on 2026-12-18 and **is not followed**.
 
 **Prepare a short document (you choose the length; a few pages is enough) in which you:**
 
