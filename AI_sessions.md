@@ -99,3 +99,28 @@ This log records every session with an AI assistant so that the final statement 
   - `task1_data_analysis/notebooks/05_modifier_queries.ipynb`
   - `notes/public_sources.md`
   - Updates to `notes/open_questions.md` (decisions), `to_verify.md` (#3, #4 updated; #22–24 added) and `assignment.md` (injection note)
+
+### 2026-12-18 – Task 2: drafting the proposal
+- **Task:** Task 2
+- **Goal:** Draft the proposal document.
+- **AI role:** ideation, writing, code, review
+- **What the AI did:**
+  - Listed the decisions still open before writing (structure, depth, length, audience, how to cite sources) with a recommendation for each.
+  - Wrote a skeleton, then a first full draft (~3,800 words): the brief's points as sections, inline source tags, a weight table, a risk table and an LLM section.
+  - Drew the ranking pipeline diagram from code (`figures/make_pipeline.py`).
+  - Checked each cited number and screenshot against the notebooks and notes, and fixed two wrong citations.
+  - Rewrote the draft twice to my structure and instructions, and test-rendered it to PDF to check the length.
+- **What I did or decided:**
+  - Approved the AI's recommendations on the open points and the skeleton.
+  - After the first draft, set a new structure: "Improving search on Firmy.cz", with (1) the current solution and its shortcomings, (2) objectives, (3) metrics, (4) proposed improvements, (5) next step, then LLMs and the appendix. The brief's points are content to cover, not the outline.
+  - Removed every reference to the management quote; set the length to 3 pages + 1.
+  - Chose logging as the first step.
+  - Replaced the inline source tags with an evidence paragraph, moved it to the appendix, and asked for a summary of unverified items there.
+  - Kept the long draft for interview preparation.
+- **Outputs:**
+  - `task2_product_proposal/proposal.md` (draft: all sections, including the developer brief)
+  - `task2_product_proposal/figures/make_pipeline.py`, `figures/pipeline.png`
+  - `task2_product_proposal/drafts/proposal_long_v1.md`
+  - `task2_product_proposal/outline.md` (marked as superseded)
+  - Decisions added to `notes/open_questions.md`
+- **Left open:** layout fixes to reach 3 + 1 pages (at export); checking that Task 1 and Task 2 agree; finalising the AI-use statement; Czech translation.
