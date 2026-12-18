@@ -53,7 +53,7 @@ What business search looks like today, where it fails visibly, and what to focus
 | **Missing** | No timestamp, user ID or session ID: no funnels, no repeat-search analysis, no trends. One row is taken to be one search. |
 | **"Business search"** | Rows the product classified as `firm` (named business), `cat` (kind of business) or `catloc` (name or kind + place): **155,655 rows, 18.4%**. Chosen because it is the only definition that can be applied to every row. |
 | **Column meanings** | There is no data dictionary. `query_type`, `qaction` and `correction` were read from their values; the interpretations used here are flagged on each slide. |
-| **AI labels** | One finding uses 600 searches labelled by AI by intent, not reviewed by hand. It is shown as an estimate. |
+| **AI labels** | One finding uses 600 searches labelled by intent with an LLM as the judge (LLM-as-a-judge), not reviewed by hand. It is shown as an estimate. |
 
 <span class="note">Sources: 01_profiling [P1], [P3], [P4]; 02_business_scope [B1], [B6]. Open assumptions: to_verify.md #10, #11, #17, #18, #19.</span>
 
@@ -105,7 +105,7 @@ What business search looks like today, where it fails visibly, and what to focus
 
 ![h:430](../figures/chart5_detail_by_specificity.png)
 
-<div class="rec"><b>So what:</b> <code>detail</code> is high when a long, specific query leads straight to one place, and near zero for chains, whose result is a list of branches. That is not failure. <b>We cannot tell today whether a business search succeeded.</b> Log result clicks, the clicked position, actions (route, call, website) and a session ID, then define a success metric.</div>
+<div class="rec"><b>So what:</b> <code>detail</code> is high when a long, specific query leads straight to one place, and low for chains, whose result is a list of branches. That is not failure. <b>We cannot tell today whether a business search succeeded.</b> Log result clicks, the clicked position, actions (route, call, website) and a session ID, then define a success metric.</div>
 
 ---
 
@@ -134,20 +134,12 @@ What business search looks like today, where it fails visibly, and what to focus
 - **#11** `query_type = none` = nothing found, for chains likely nothing in the visible area *(03 [O3])*
 - **#17** `correction = forcesearched` = the user insisted on the original spelling *(03 [O7], [O9])*
 - **#18** each row is a separate search (9.2% of rows are exact duplicates) *(01 [P3])*
-- **#19** 600 sample searches labelled by AI by intent; not reviewed by hand; ±8–10 pp per type *(02 [B5])*
+- **#19** 600 sample searches labelled by intent with LLM-as-a-judge; not reviewed by hand; ±6–10 pp per type *(02 [B5])*
 
 ---
 
 # Appendix B: how AI was used
 
-**Tool:** Claude Code (Claude Opus 5.5) in VS Code. Full log: `AI_sessions.md`.
+I used **Claude Code (Claude Opus 5.5) in VS Code** heavily: it wrote the analysis code and charts, labelled the 600-search sample (LLM-as-a-judge) and drafted the slide text. It worked under my rules: it proposes and I approve every decision, every number comes from re-runnable code, and anything unverified is logged and labelled as such. I steered every session and validated the outputs; the scope, the judgement calls and the message are mine.
 
-| AI did | I did |
-|---|---|
-| Translated the brief; set up the repo | Set the working rules: AI proposes, I approve; no number without code |
-| Wrote all analysis code and the charts | Chose the scope of "business search" (`firm` + `cat` + `catloc`) |
-| Labelled the 600-search sample by intent (not reviewed by hand) | Decided to use the labels as an estimate only |
-| Proposed interpretations of columns, logged as unconfirmed | Decided to build the story on the data, not on my earlier product exploration |
-| Drafted the storyline and the slide text | Approved the storyline, the charts and the recommendations |
-
-**Extent:** AI did most of the execution (code, labelling, first drafts). Scope, judgement calls and the final message are mine.
+<span class="note">Full statement: `AI_statement.md`. Session log: `AI_sessions.md`.</span>

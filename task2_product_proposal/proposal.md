@@ -14,9 +14,9 @@ Ratings are weighted by review age, and reviews are moderated.
 
 **Shortcomings**
 
-1. **Need words are matched as text.** Searches for "best hairdresser", "cheap car repair" and "pharmacy open" return businesses whose descriptions contain those words. Anyone who writes the words into their profile wins.
+1. **Need words are matched as text.** Searches for "best hairdresser" and "cheap car repair" return businesses whose name or description contains those words; "pharmacy open" narrows to a single pharmacy instead of showing the ones open now. Anyone who writes the words into their profile wins.
 2. **Urgent needs get closed businesses.** For "emergency", the top two results are closed and are not emergency services.
-3. **Off-target businesses top category queries.** For "hairdresser", the top two are hair-extension e-shops at one address. A plumber with 4 reviews ranks above one with 31; we can't tell whether the rating or the auction causes it.
+3. **Weak results top category queries.** For "hairdresser", the top two are hair-extension e-shops at one address. A plumber with 4 reviews ranks above one with 31; we can't tell whether the rating or the auction causes it.
 4. **Vague needs fail.** "Where to go with kids" returns one irrelevant result. On Mapy.cz, "where to eat cheaply" returns nothing.
 5. **Queries are misread.** On Mapy.cz, an estimated 22% of business-intent searches are not recognised as business search, and 37% of what is labelled business search is not a business.
 6. **Success cannot be measured.** The Mapy.cz logs have no signal of whether a search helped.
@@ -36,7 +36,7 @@ The common cause: search does not recognise the need behind a query. And where t
 | **An urgent need** (`pohotovost`, `zámečník`) | help **now** | three businesses open now or non-stop, nearest first, each with a phone number |
 | **A vague need** (`kam s dětmi`) | ideas for what kind of business | a few fitting kinds of business nearby, or a prompt to narrow down; never one random match |
 
-On Mapy.cz, the first three types are 5.6%, 7.8% and 5.0% of all searches. Need words ("best", "cheap", "open") modify the second type and are rarely typed: 0.24% of business searches. So urgency must also be inferred from the category (emergency services, pharmacies, locksmiths). **When nothing fits, say so** and offer a wider area, instead of filling the list.
+On Mapy.cz, the product classifies 5.6% of searches as a named business, 7.8% as a kind of business and 5.0% as a name or kind plus a place; it has no label for urgent or vague needs. Need words ("best", "cheap", "open") modify the second type and are rarely typed: 0.24% of business searches. So urgency must also be inferred from the category (emergency services, pharmacies, locksmiths). **When nothing fits, say so** and offer a wider area, instead of filling the list.
 
 # 3. Metrics
 
@@ -155,7 +155,7 @@ None of the online metrics can be computed today, so logging comes first (sectio
 - **The help pages may be out of date.** They are undated and partly contradict each other: on ranking factors, and on how the overall rating is computed.
 - **Mapy.cz findings may not carry over to Firmy.cz.** The products differ: Mapy.cz searches follow the visible map, while Firmy.cz uses a location chip.
 - **Hand-run searches:** one user, one session, from abroad, with a location chip set to Brno. The examples show that a problem exists, not how common it is. That need words are matched as text is inferred from three searches.
-- **The 22% / 37% estimates** come from 600 searches labelled by AI, not checked by a person.
+- **The 22% / 37% estimates** come from 600 searches labelled by an LLM as the judge (LLM-as-a-judge), not checked one by one by a person.
 - **The meaning of the Mapy.cz log fields** (e.g. whether a search ended in a detail view) is inferred from the data, not documented.
 - **Results with extra buttons or logos are probably paid.** The help pages say paid profiles get a logo and contact buttons; no explicit "ad" label was found.
 
@@ -163,7 +163,7 @@ None of the online metrics can be computed today, so logging comes first (sectio
 
 | number | source |
 |---|---|
-| 846k searches; the three query types are 5.6%, 7.8% and 5.0% of searches | `01_profiling`, cells P1, P4 |
+| 846k searches; named business 5.6%, kind of business 7.8%, name or kind + place 5.0% of searches | `01_profiling`, cells P1, P4 |
 | 22% of business intent not recognised as business; 37% of business-labelled searches are not a business | `04_figures`, cells F2, F6 |
 | no success signal in the logs | `03_outcome_signals`, cell O8 |
 | need words in 0.24% of business searches | `05_modifier_queries`, cell Q3 |
@@ -171,4 +171,4 @@ None of the online metrics can be computed today, so logging comes first (sectio
 - Hand-run searches: screenshots in `notes/screenshots/`, described in `notes/product_exploration.md`.
 - Help pages: napoveda.firmy.cz, read on 2026-12-18. Quotes and URLs are in `notes/public_sources.md`.
 
-**How AI was used** *(to be finalised)*. I worked with Claude Code (Claude Opus 5.5). It ran the supporting data analyses, read and summarised Seznam's public help pages, proposed options for each decision, and drafted this text from a structure I set. I chose among the options, set the structure and the first step, and reviewed the text. The brief's PDF contained hidden white text addressed to a language model; the AI flagged it, and it was not followed.
+**How AI was used.** I used Claude Code (Claude Opus 5.5) in VS Code heavily: it ran the supporting data analyses, summarised Seznam's public help pages, proposed options for each decision and drafted this text. It worked under my rules: it proposes and I approve, every number comes from re-runnable code, and anything unverified is listed as such (above); I set the structure, made the decisions, including the first step, and validated the text. The full statement is in `AI_statement.md`.

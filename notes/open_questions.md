@@ -39,3 +39,8 @@
 | 2026-12-18 | Task 2: no inline source tags; a short evidence paragraph at the top (Mapy.cz data, hand-run searches, Seznam help pages); the appendix lists what is unverified and maps each number to its notebook cell (replaces the M/O/D/A tag decision) | reads like a real proposal; numbers stay traceable through the appendix |
 | 2026-12-18 | Task 2 first step: search outcome logging (developer brief in section 5) | nothing in the plan can be measured without it; matches Task 1's first recommendation |
 | 2026-12-18 | Task 1: deck finished (11 slides, 5 charts); recommendations ordered measurement → empty-area fallback → protect names from correction → query understanding, each sized from data (04_figures [F6]); lead with 37% (not business) and show 29% (not business or institution) | storyline figure of ~30% was only true when institutions counted as business |
+| 2026-12-18 | Task 2 length: about 3 pages + 1, with some margin; no strict fit needed at export (relaxes the row above) | my decision in the final check |
+| 2026-12-18 | AI-use statement for both tasks goes into one separate file, `AI_statement.md` | my decision in the final check |
+| 2026-12-18 | Translation: deck, proposal, AI statement, chart texts and the pipeline diagram go into Czech; technical terms may stay in English where Czech sounds unnatural; English versions kept alongside (`*_cs`), both submitted; I review the Czech | the reviewers can read either; numbers can be compared line by line |
+| 2026-12-18 | Submission: PDFs attached to an e-mail (deck, proposal, AI statement; each in Czech and English), plus a link to the Git repository (github.com/tomnovota/seznam_rpm) as evidence | the repository shows that every number can be reproduced |
+

@@ -38,9 +38,9 @@ for i, (title, sub) in enumerate(STEPS):
                     arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.4))
 
 ax.text(0.15, 0.55, "Blue: added or changed by this proposal.  Grey: exists today in some form "
-        "(Seznam documentation S1a–S1c).", fontsize=9.5, color="#444")
+        "(Seznam's help pages).", fontsize=9.5, color="#444")
 ax.text(0.15, 0.15, "Every step logs what it did (query type, floor cut, final positions) so that "
-        "results can be measured (section 4).", fontsize=9.5, color="#444")
+        "results can be measured (sections 3 and 5).", fontsize=9.5, color="#444")
 
 out = Path(__file__).with_name("pipeline.png")
 fig.savefig(out, dpi=200, bbox_inches="tight", facecolor="white")

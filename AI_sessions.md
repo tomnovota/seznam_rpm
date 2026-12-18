@@ -124,3 +124,24 @@ This log records every session with an AI assistant so that the final statement 
   - `task2_product_proposal/outline.md` (marked as superseded)
   - Decisions added to `notes/open_questions.md`
 - **Left open:** layout fixes to reach 3 + 1 pages (at export); checking that Task 1 and Task 2 agree; finalising the AI-use statement; Czech translation.
+
+### 2026-12-18 – Final check of both deliverables; separate AI statement
+- **Task:** Task 1 + Task 2
+- **Goal:** Check everything done so far, especially every number, before translation and export.
+- **AI role:** review, code, writing
+- **What the AI did:**
+  - Re-ran all five notebooks from the raw data (no errors; charts byte-identical) and checked every number in the deck and the proposal against the fresh output; checked the proposal's product claims against `notes/product_exploration.md` and `notes/public_sources.md`; checked that the deck exports matched `slides.md`.
+  - Found and, after my approval, fixed: the proposal matched the shares 5.6% / 7.8% / 5.0% to the wrong query types (5.0% is `catloc`, not "urgent need"); the pipeline caption pointed to the wrong section and to internal note IDs; "pharmacy open" overstated as a description match; the margin of error on chart 2 and in the deck (±6–10 pp, not ±8–10); "near zero" for chains (McDonald's is 6%); the heading of shortcoming 3.
+  - Drafted `AI_statement.md` from this log, `CLAUDE.md` and `to_verify.md`; replaced the AI sections in the deck (Appendix B) and the proposal with a short summary and a pointer to it; re-exported the deck.
+- **What I did or decided:**
+  - Approved all fixes.
+  - Set the content of the AI statement: heavy use of Claude Code in VS Code, suggestions first with my approval, strong steering, reading and validating every output, a session log, no invented numbers, unverified points stated as unverified. One separate file, exported as its own PDF.
+  - Asked to name the 600-search labelling openly as LLM-as-a-judge, a standard method.
+  - Relaxed the Task 2 length: about 3 + 1 pages with some margin.
+  - Final steps: translate to Czech (technical terms may stay in English where Czech sounds unnatural), keep the English versions alongside and submit both; I review the Czech. Submit the PDFs by e-mail with a link to the Git repository as evidence.
+- **Outputs:**
+  - `AI_statement.md` (new)
+  - `task2_product_proposal/proposal.md`, `figures/make_pipeline.py`, `figures/pipeline.png`
+  - `task1_data_analysis/presentation/slides.md`, `slides.pdf`, `slides.html`; `notebooks/04_figures.ipynb`, `figures/chart2_label_leakage.png`
+  - Decisions added to `notes/open_questions.md`
+
