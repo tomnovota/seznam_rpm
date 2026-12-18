@@ -160,6 +160,7 @@ This log records every session with an AI assistant so that the final statement 
   - Changed the glossary: keep ranking, spelling correction, zoom level, fallback, relevance floor, Bayesian average and labelled set in English; "kontaktování" for contact actions; "AI-labeled odhad"; masculine forms.
   - Reviewed the Czech: "labeling" stays in English in Czech too; "většina výkonu" instead of "většina výkonné práce".
   - Asked the AI to finalise the PDFs without a separate layout approval, commit and push.
+  - Corrected the Czech wording of the deck and the proposal myself; the AI re-ran the number check (still matching), rebuilt the PDFs and checked the layout.
 - **Outputs:**
   - `task1_data_analysis/presentation/slides_cs.md`, `task2_product_proposal/proposal_cs.md`, `AI_statement_cs.md`
   - `task1_data_analysis/figures/*_cs.png`, `task2_product_proposal/figures/pipeline_cs.png`; updated `04_figures.ipynb`, `make_pipeline.py`

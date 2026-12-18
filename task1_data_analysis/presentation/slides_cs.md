@@ -36,9 +36,9 @@ Jak dnes vypadá vyhledávání firem, kde viditelně selhává a na co se zamě
 # Shrnutí
 
 **Zjištění**
-1. **Vyhledávání firem tvoří 18 % všech vyhledávání**, ve dvou podobách: kategorie opakují pár dotazů, hledání firem podle názvu je long tail (dlouhý chvost).
-2. **Označení „firma“ je děravé.** 37 % označených jako firma firmou není; asi 22 % hledání se záměrem najít firmu jako firma označeno není *(AI-labeled odhad)*.
-3. **Hledání řetězců zřejmě končí prázdné při přiblížené mapě:** 17–20 % při zoom level 13–18, pod 5 % při oddálené.
+1. **Vyhledávání firem tvoří 18 % všech vyhledávání**, ve dvou podobách: kategorie opakují pár dotazů, hledání firem podle názvu je long tail.
+2. **Označení „firma“ je nepřesné.** 37 % označených jako firma firmou není; asi 22 % hledání se záměrem najít firmu jako firma označeno není *(AI-labeled odhad)*.
+3. **Hledání řetězců zřejmě končí prázdné při přiblížené mapě:** 17–20 % při vyšším zoom levelu (13–18), pod 5 % při oddálené.
 4. **U dotazů „název + místo“ uživatelé zřejmě odmítají spelling correction** v 16 % případů, 4–6× častěji než jinde.
 5. **Žádný sloupec neukazuje úspěch.** Jediný sloupec o výsledku sleduje, jak konkrétní je dotaz.
 
@@ -51,10 +51,10 @@ Jak dnes vypadá vyhledávání firem, kde viditelně selhává a na co se zamě
 | Téma | Podrobnosti |
 |---|---|
 | **Data** | 846 572 vyhledávání, 11 sloupců. 2 166 poškozených řádků (0,26 %) vyřazeno. |
-| **Co chybí** | Časová značka, ID uživatele i session ID (ID relace): nejde sledovat trychtýře, opakovaná hledání ani trendy. Jeden řádek se bere jako jedno vyhledávání. |
+| **Co chybí** | timestamp, ID uživatele i session ID: nejde sledovat funnels, opakovaná hledání ani trendy. Jeden řádek se bere jako jedno vyhledávání. |
 | **„Vyhledávání firem“** | Řádky, které produkt zařadil jako `firm` (konkrétní firma), `cat` (druh firmy) nebo `catloc` (název nebo druh + místo): **155 655 řádků, 18,4 %**. Zvoleno proto, že jde o jedinou definici, kterou lze použít na každý řádek. |
-| **Význam sloupců** | Datový slovník neexistuje. `query_type`, `qaction` a `correction` jsou vyložené podle svých hodnot; použité interpretace jsou označené na každém slajdu. |
-| **AI labeling** | Jedno zjištění používá 600 vyhledávání, kterým záměr přiřadil LLM v roli hodnotitele (LLM-as-a-judge), bez ruční kontroly. Je uvedeno jako odhad. |
+| **Význam sloupců** | Data dictionary neexistuje. `query_type`, `qaction` a `correction` jsou vyložené podle svých hodnot; použité interpretace jsou označené na každém slajdu. |
+| **AI labeling** | Jedno zjištění používá 600 vyhledávání, kterým záměr přiřadil LLM-as-a-judge, bez ruční kontroly. Je uvedeno jako odhad. |
 
 <span class="note">Zdroje: 01_profiling [P1], [P3], [P4]; 02_business_scope [B1], [B6]. Otevřené předpoklady: to_verify.md #10, #11, #17, #18, #19.</span>
 
@@ -141,6 +141,6 @@ Jak dnes vypadá vyhledávání firem, kde viditelně selhává a na co se zamě
 
 # Příloha B: jak jsem používal AI
 
-Hodně jsem používal **Claude Code (Claude Opus 5.5) ve VS Code**: psal kód pro analýzu a grafy, provedl labeling vzorku 600 vyhledávání (LLM-as-a-judge) a navrhl texty slajdů. Pracoval podle mých pravidel: navrhuje a já schvaluji každé rozhodnutí, každé číslo pochází ze znovu spustitelného kódu a vše neověřené je zapsané a jako takové označené. Každé sezení jsem řídil a výstupy jsem ověřoval; rozsah, úsudky i sdělení jsou moje.
+Intenzivně jsem používal **Claude Code (Claude Opus 5.5) ve VS Code**: psal kód pro analýzu a grafy, provedl labeling vzorku 600 vyhledávání (LLM-as-a-judge) a navrhl texty slajdů. Pracoval podle mých pravidel: navrhuje a já schvaluji každé rozhodnutí, každé číslo pochází ze znovu spustitelného kódu a vše neověřené je zapsané a jako takové označené. Každé sezení jsem řídil a výstupy jsem ověřoval; rozsah, úsudky i sdělení jsou moje.
 
 <span class="note">Úplné prohlášení: `AI_statement_cs.md`. Záznam sezení: `AI_sessions.md`.</span>
