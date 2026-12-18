@@ -145,3 +145,24 @@ This log records every session with an AI assistant so that the final statement 
   - `task1_data_analysis/presentation/slides.md`, `slides.pdf`, `slides.html`; `notebooks/04_figures.ipynb`, `figures/chart2_label_leakage.png`
   - Decisions added to `notes/open_questions.md`
 
+### 2026-12-18 – Czech translation and PDF export
+- **Task:** Task 1 + Task 2
+- **Goal:** Translate the deliverables into Czech and export all of them to PDF, with no change to content.
+- **AI role:** translation, code, layout
+- **What the AI did:**
+  - Proposed a glossary (which terms stay in English, how the rest are translated) and the number format; asked which grammatical gender to use for my first person.
+  - Added a language switch to `04_figures` and `make_pipeline.py`: each chart and the pipeline diagram are drawn in English and Czech (`*_cs.png`). The English images stayed byte-identical.
+  - Translated the deck, the proposal and the AI statement (`slides_cs.md`, `proposal_cs.md`, `AI_statement_cs.md`); used the original Czech queries from my product notes instead of translating the English glosses back; quoted the brief's original Czech wording of the AI question.
+  - Wrote `scripts/compare_numbers.py`, which compares every number in each Czech file with its English source; it caught one difference ("position 1" written as a word), which was fixed. All three pairs match.
+  - Built the six PDFs with `export/build_pdfs.sh` (Marp for the deck; pandoc + xelatex for the rest), rendered every page to images and fixed overflow and page breaks (column widths, breakable file paths, margins and spacing, one shortened sentence in each of the Czech summary slide and the Czech proposal).
+  - Listed the Czech passages it was unsure about for my review.
+- **What I did or decided:**
+  - Changed the glossary: keep ranking, spelling correction, zoom level, fallback, relevance floor, Bayesian average and labelled set in English; "kontaktování" for contact actions; "AI-labeled odhad"; masculine forms.
+  - Reviewed the Czech: "labeling" stays in English in Czech too; "většina výkonu" instead of "většina výkonné práce".
+  - Asked the AI to finalise the PDFs without a separate layout approval, commit and push.
+- **Outputs:**
+  - `task1_data_analysis/presentation/slides_cs.md`, `task2_product_proposal/proposal_cs.md`, `AI_statement_cs.md`
+  - `task1_data_analysis/figures/*_cs.png`, `task2_product_proposal/figures/pipeline_cs.png`; updated `04_figures.ipynb`, `make_pipeline.py`
+  - `scripts/compare_numbers.py`, `export/` (build script, LaTeX header, pandoc filter)
+  - `submission/`: six PDFs (deck, proposal, AI statement; English and Czech)
+  - Decisions added to `notes/open_questions.md`; `README.md` updated
